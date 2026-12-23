@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文字摹mv_中文歌词MV制作_中文字幕MV设计</title>
+<meta name="description" content="中文字摹mv专注中文歌词MV制作，提供中文字幕MV排版、歌词动画、动态字摹设计与成片交付，服务个人歌手、厂牌与品牌短片需求。">
+<meta name="keywords" content="中文字摹mv,中文歌词MV制作,中文字幕MV设计,歌词动画,动态字摹">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-deep:#153f5c;
+  --brand-soft:#e6f1f8;
+  --accent:#e0762e;
+  --accent-soft:#fdf0e5;
+  --ink:#1c2a33;
+  --ink-2:#46595f;
+  --ink-3:#7b8b92;
+  --line:#dbe5ea;
+  --bg:#f6fafc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(28,42,51,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-size:clamp(1.1rem,1rem + .5vw,1.4rem);font-weight:800;letter-spacing:.02em;color:var(--brand-deep);display:flex;align-items:center;gap:.5rem}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#2f8bc0);
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+}
+.nav-toggle{
+  display:none;background:var(--brand-soft);border:1px solid var(--line);color:var(--brand-deep);
+  border-radius:10px;padding:.45rem .7rem;font-size:.95rem;cursor:pointer;font-weight:700;
+}
+.main-nav ul{list-style:none;display:flex;gap:.3rem;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.42rem .72rem;border-radius:9px;font-size:.95rem;color:var(--ink-2);font-weight:600;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+.main-nav a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#123b56 0%,#1f5f8b 52%,#2f8bc0 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(224,118,46,.42),transparent 46%),
+             radial-gradient(circle at 12% 88%,rgba(255,255,255,.16),transparent 44%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;padding:3.4rem 0 3.6rem}
+.hero-tag{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);
+  padding:.22rem .8rem;border-radius:999px;font-size:.82rem;letter-spacing:.08em;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.7rem,1.3rem + 2.2vw,2.9rem);line-height:1.25;margin:0 0 .9rem;font-weight:800}
+.hero h1 em{font-style:normal;color:#ffd9b8}
+.hero p{color:rgba(255,255,255,.9);margin:0 0 1.5rem;font-size:1.02rem;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border-radius:11px;padding:.68rem 1.25rem;
+  font-weight:700;font-size:.96rem;border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(224,118,46,.34)}
+.btn-primary:hover{background:#cf6a24}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.42)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.hero-figure{border-radius:18px;overflow:hidden;box-shadow:0 18px 42px rgba(6,26,40,.42);border:1px solid rgba(255,255,255,.28)}
+.hero-figure img{aspect-ratio:16/11;object-fit:cover}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.7rem;flex-wrap:wrap}
+.hero-stats b{display:block;font-size:1.5rem;line-height:1.2;color:#ffd9b8}
+.hero-stats span{font-size:.82rem;color:rgba(255,255,255,.78)}
+
+/* section base */
+.section{padding:3.2rem 0}
+.section.alt{background:#fff}
+.section-head{max-width:62ch;margin-bottom:1.9rem}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:800;margin-bottom:.5rem}
+.section h2{font-size:clamp(1.35rem,1.1rem + 1.1vw,2rem);margin:0 0 .7rem;line-height:1.35;color:var(--brand-deep)}
+.section h2 small{display:block;font-size:.62em;font-weight:600;color:var(--ink-3);letter-spacing:.02em;margin-top:.35rem}
+.section p.lead{margin:0;color:var(--ink-2)}
+.grid{display:grid;gap:1.25rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+/* cards */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c3d8e4}
+.card h3{margin:.1rem 0 .55rem;font-size:1.06rem;color:var(--brand-deep)}
+.card p{margin:0;color:var(--ink-2);font-size:.95rem}
+.icon{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:.85rem;
+  background:var(--brand-soft);color:var(--brand-deep);font-size:1.15rem;font-weight:800;
+}
+.card.accent .icon{background:var(--accent-soft);color:#b1521a}
+
+/* filter + works */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.38rem .95rem;font-size:.88rem;font-weight:700;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;flex:1 1 240px;max-width:340px;margin-left:auto}
+.search-box input{
+  flex:1;border:1px solid var(--line);border-radius:10px;padding:.48rem .8rem;font-size:.9rem;
+  background:#fff;color:var(--ink);font-family:inherit;
+}
+.search-box input:focus{border-color:var(--brand)}
+.work{overflow:hidden;padding:0}
+.work img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.work:hover img{transform:scale(1.05)}
+.work-body{padding:1.05rem 1.2rem 1.2rem}
+.work-meta{display:flex;gap:.5rem;flex-wrap:wrap;font-size:.76rem;color:var(--ink-3);margin-bottom:.5rem}
+.work-meta span{background:var(--brand-soft);color:var(--brand-deep);padding:.1rem .55rem;border-radius:999px;font-weight:700}
+.work h3{font-size:1rem;margin:0 0 .4rem;color:var(--brand-deep)}
+.work p{font-size:.9rem;color:var(--ink-2);margin:0 0 .85rem}
+.work-foot{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:.75rem}
+.act{
+  display:inline-flex;align-items:center;gap:.32rem;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);border-radius:999px;padding:.28rem .72rem;font-size:.82rem;cursor:pointer;
+  font-family:inherit;font-weight:700;transition:.18s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+.act.liked{background:#fdeceb;border-color:#f0b3ad;color:#c2402f}
+.act.saved{background:var(--accent-soft);border-color:#f0c39c;color:#b1521a}
+.empty{display:none;text-align:center;color:var(--ink-3);padding:2rem 0;font-weight:600}
+
+/* process */
+.process{display:grid;gap:1rem;grid-template-columns:repeat(4,1fr);counter-reset:step}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.2rem 1.2rem}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.5rem;font-weight:800;color:#cfe1ec;display:block;margin-bottom:.4rem;letter-spacing:.02em;
+}
+.step h3{font-size:1rem;margin:0 0 .4rem;color:var(--brand-deep)}
+.step p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+.split ul{margin:.4rem 0 0;padding-left:1.15rem;color:var(--ink-2)}
+.split li{margin-bottom:.45rem}
+.kv{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.kv b{background:var(--brand-soft);color:var(--brand-deep);border-radius:8px;padding:.3rem .8rem;font-size:.86rem;font-weight:800}
+
+/* faq */
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;padding:0 1.15rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.faq details[open]{border-color:var(--brand);box-shadow:var(--shadow)}
+.faq summary{
+  cursor:pointer;list-style:none;font-weight:800;color:var(--brand-deep);padding:.95rem 2rem .95rem 0;
+  position:relative;font-size:.99rem;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);
+  color:var(--accent);font-size:1.3rem;font-weight:800;line-height:1;
+}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 1rem;color:var(--ink-2);font-size:.95rem}
+
+/* stats band */
+.band{background:linear-gradient(115deg,var(--brand-deep),var(--brand));color:#fff;padding:2.6rem 0}
+.band h2{color:#fff;font-size:clamp(1.3rem,1.1rem + 1vw,1.8rem);margin:0 0 .6rem}
+.band p{color:rgba(255,255,255,.86);margin:0;max-width:64ch}
+.band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.6rem}
+.band-grid div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:1rem}
+.band-grid b{display:block;font-size:1.45rem;color:#ffd9b8;line-height:1.25}
+.band-grid span{font-size:.83rem;color:rgba(255,255,255,.8)}
+
+/* author panel */
+.author-panel{
+  display:none;margin-top:1.2rem;background:var(--brand-soft);border:1px dashed #b5d0e0;border-radius:12px;padding:1.1rem 1.2rem;
+}
+.author-panel.show{display:block;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.author-panel h4{margin:0 0 .35rem;color:var(--brand-deep);font-size:1rem}
+.author-panel p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* cta */
+.cta-box{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:2.2rem 2rem;text-align:center;box-shadow:var(--shadow);
+}
+.cta-box h2{margin:0 0 .7rem}
+.cta-box p{margin:0 auto 1.5rem;color:var(--ink-2);max-width:58ch}
+
+/* footer */
+.site-footer{background:#122c3d;color:rgba(255,255,255,.82);padding:2.8rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{font-size:.98rem;color:#fff;margin:0 0 .8rem}
+.site-footer ul{list-style:none;margin:0;padding:0;font-size:.9rem}
+.site-footer li{margin-bottom:.45rem}
+.site-footer a{color:rgba(255,255,255,.82)}
+.site-footer a:hover{color:#ffd9b8}
+.footer-about p{font-size:.9rem;margin:0 0 .8rem;max-width:42ch}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.16);margin-top:2rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:rgba(255,255,255,.6);
+}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#153f5c;color:#fff;padding:.65rem 1.2rem;border-radius:999px;font-size:.88rem;font-weight:700;
+  box-shadow:0 12px 30px rgba(10,30,45,.3);transition:.25s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;font-weight:800;
+  box-shadow:0 8px 22px rgba(31,95,139,.38);opacity:0;pointer-events:none;transition:.25s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-deep)}
+
+/* responsive */
+@media (max-width:1024px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .process{grid-template-columns:repeat(2,1fr)}
+  .band-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 4vw 1rem;box-shadow:0 14px 26px rgba(28,42,51,.12);
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.15rem}
+  .main-nav a{padding:.62rem .8rem}
+  .hero-inner{grid-template-columns:1fr;padding:2.4rem 0 2.8rem;gap:1.8rem}
+  .g3,.g2{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:1.4rem}
+  .process{grid-template-columns:1fr}
+  .search-box{margin-left:0;max-width:none}
+  .section{padding:2.4rem 0}
+  .hero-stats{gap:1.1rem}
+}
+@media (max-width:480px){
+  .g4,.band-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .work-foot{gap:.45rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="中文字摹mv 首页">
+      <span class="logo-mark" aria-hidden="true">摹</span>中文字摹mv
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">服务能力</a></li>
+        <li><a href="#works">案例作品</a></li>
+        <li><a href="#process">制作流程</a></li>
+        <li><a href="#craft">字幕工艺</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">合作咨询</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="hero-tag">中文歌词 MV · 字摹视觉 · 成片交付</span>
+        <h1 id="heroTitle">让每一句中文歌词，都<em>被看见、被记住</em></h1>
+        <p>中文字摹mv是一支专注中文歌词视觉化的制作团队，围绕中文字幕MV制作、歌词动画与动态字摹设计，把旋律的情绪转成可读、可赏、可传播的画面，为歌手、厂牌与品牌短片提供从分镜到成片的一站式支持。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">查看案例作品</a>
+          <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+        </div>
+        <div class="hero-stats">
+          <div><b>420+</b><span>已完成歌词MV成片</span></div>
+          <div><b>96%</b><span>第二支片复购率</span></div>
+          <div><b>48h</b><span>加急首版出片周期</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=70" alt="录音棚内歌手录制中文歌词MV时的对麦演唱场景" loading="eager" width="900" height="620">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">服务能力</span>
+        <h2 id="featuresTitle">围绕“中文字摹mv”的六项核心能力 <small>从字幕动效到整片调色，统一由同一支小队负责</small></h2>
+        <p class="lead">中文歌词MV的难点不在贴字，而在节奏、断句与画面呼吸的对齐。我们把字幕视为画面的一部分来设计，让中文字摹mv既保留汉字结构的美感，也符合手机端快节奏观看的阅读习惯。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">字</div>
+          <h3>动态字摹设计</h3>
+          <p>以笔画拆解、描边生成、错位重排等方式处理汉字，让歌词出现的方式与鼓点、气口同步，形成独有的字摹气质。</p>
+        </article>
+        <article class="card accent">
+          <div class="icon" aria-hidden="true">律</div>
+          <h3>歌词节奏对轨</h3>
+          <p>逐句标注时间轴，处理换气、拖音与叠词位置，避免字幕抢拍或滞后，让中文歌词MV的阅读体验自然流畅。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">排</div>
+          <h3>字幕版式与字体</h3>
+          <p>根据曲风选择字形与字重，建立主字幕、注释字与装饰字的层级关系，保证小屏阅读清晰、关键句一眼可见。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">影</div>
+          <h3>实拍与素材整合</h3>
+          <p>支持棚拍、外景与人像素材的混剪，也接受纯影像编辑需求，让中文字幕MV设计与实拍画面形成统一调性。</p>
+        </article>
+        <article class="card accent">
+          <div class="icon" aria-hidden="true">色</div>
+          <h3>整体调色与质感</h3>
+          <p>统一肤色、色温与高光走向，为歌词动画提供稳定的底色空间，使字摹层与画面层不打架、不脏不糊。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">交</div>
+          <h3>多平台适配交付</h3>
+          <p>按竖屏、横屏与方形比例分别排版，导出短视频封面与字幕安全区版本，减少二次返工，直接投入发布。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="works" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">案例作品</span>
+        <h2 id="worksTitle">近期中文字摹mv作品精选 <small>可按曲风筛选，也可搜索关键词定位案例</small></h2>
+        <p class="lead">以下案例涵盖抒情、国风、说唱、民谣与品牌主题曲，展示中文歌词MV制作在不同语速与情绪密度下的处理方式。点击心形或收藏按钮可记录你的选片偏好。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="曲风筛选">
+        <button class="chip on" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="抒情" type="button">抒情</button>
+        <button class="chip" data-filter="国风" type="button">国风</button>
+        <button class="chip" data-filter="说唱" type="button">说唱</button>
+        <button class="chip" data-filter="民谣" type="button">民谣</button>
+        <button class="chip" data-filter="品牌" type="button">品牌主题曲</button>
+        <div class="search-box">
+          <label class="sr-only" for="workSearch" style="position:absolute;left:-9999px">搜索案例</label>
+          <input id="workSearch" type="search" placeholder="搜索案例，如 钢笔 或 说唱" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="grid g3" id="workGrid">
+
+        <article class="card work" data-cat="抒情" data-key="雨夜回信 钢琴 女声 抒情">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=700&q=70" alt="抒情歌曲中文字摹mv拍摄现场，歌手在柔光下演唱的侧脸" loading="lazy" width="700" height="440">
+          <div class="work-body">
+            <div class="work-meta"><span>抒情</span><span>4分12秒</span></div>
+            <h3>《雨夜回信》歌词动画版</h3>
+            <p>慢速歌谣采用手写描边字摹，副歌以字句上浮呼应雨滴节奏，整片保持低饱和青灰色调。</p>
+            <div class="work-foot">
+              <button class="act like" type="button" aria-pressed="false">♡ <span class="n">128</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="act author" type="button" data-author="吴桥｜字摹导演" data-note="负责《雨夜回信》全部歌词版式与动效，擅长慢板歌曲的断句处理。">制作人</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card work" data-cat="说唱" data-key="街角押韵 说唱 快嘴 字幕">
+          <img src="https://images.unsplash.com/photo-1598387993441-a364f854c3e1?auto=format&fit=crop&w=700&q=70" alt="说唱歌曲中文歌词MV制作中，逐字弹出的高对比字幕效果" loading="lazy" width="700" height="440">
+          <div class="work-body">
+            <div class="work-meta"><span>说唱</span><span>3分05秒</span></div>
+            <h3>《街角押韵》快嘴版本</h3>
+            <p>高速段落采用单字弹入与整句停留交替，重音词加粗放大，保证快嘴歌词依然能读清。</p>
+            <div class="work-foot">
+              <button class="act like" type="button" aria-pressed="false">♡ <span class="n">214</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="act author" type="button" data-author="沈青禾｜节奏剪辑师" data-note="长期处理高密度中文说唱字幕，建立过逐字节奏模板库。">制作人</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card work" data-cat="国风" data-key="墨痕题字 国风 民乐 字摹">
+          <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=700&q=70" alt="国风歌曲中文字摹mv画面，水墨笔触与歌词字迹叠加的视觉设计" loading="lazy" width="700" height="440">
+          <div class="work-body">
+            <div class="work-meta"><span>国风</span><span>4分40秒</span></div>
+            <h3>《墨痕题字》水墨字摹</h3>
+            <p>以书写过程生成字迹，笔画随古筝顿挫落定，留白与印章元素强化传统意象层次。</p>
+            <div class="work-foot">
+              <button class="act like" type="button" aria-pressed="false">♡ <span class="n">176</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="act author" type="button" data-author="柳知远｜视觉设计" data-note="国风项目字摹方向负责人，专注书写动效与水印层次处理。">制作人</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card work" data-cat="民谣" data-key="旧站台 民谣 吉他 现场">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=70" alt="民谣中文歌词MV制作画面，站台灯影下的吉他与人声字幕" loading="lazy" width="700" height="440">
+          <div class="work-body">
+            <div class="work-meta"><span>民谣</span><span>4分01秒</span></div>
+            <h3>《旧站台》实拍混剪</h3>
+            <p>车站夜景实拍叠加打字机式字幕，句尾停顿统一收拢，突出叙事型歌词的停顿美感。</p>
+            <div class="work-foot">
+              <button class="act like" type="button" aria-pressed="false">♡ <span class="n">93</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="act author" type="button" data-author="何砚秋｜剪辑指导" data-note="负责实拍类歌词MV的节奏结构，擅长长镜头与字幕对位。">制作人</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card work" data-cat="品牌" data-key="城市清晨 品牌 主题曲 竖屏">
+          <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=700&q=70" alt="品牌主题曲中文歌词MV设计，竖屏字幕与城市清晨画面结合" loading="lazy" width="700" height="440">
+          <div class="work-body">
+            <div class="work-meta"><span>品牌</span><span>1分30秒</span></div>
+            <h3>《城市清晨》竖屏主题曲</h3>
+            <p>为品牌年度短片定制中文字幕MV设计，采用模块化字摹便于切分为九条物料分发。</p>
+            <div class="work-foot">
+              <button class="act like" type="button" aria-pressed="false">♡ <span class="n">147</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="act author" type="button" data-author="程亦安｜项目统筹" data-note="负责品牌类项目多比例交付与安全区规范制定。">制作人</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card work" data-cat="抒情" data-key="长夜钢笔 钢笔 抒情 手写">
+          <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=70" alt="钢笔手写歌词的字摹特写画面，用于中文字摹mv细节展示" loading="lazy" width="700" height="440">
+          <div class="work-body">
+            <div class="work-meta"><span>抒情</span><span>3分48秒</span></div>
+            <h3>《长夜钢笔》手写字摹</h3>
+            <p>真实钢笔书写素材扫描后转成动效，保留笔锋与墨点，让歌词具备纸面质感与私密感。</p>
+            <div class="work-foot">
+              <button class="act like" type="button" aria-pressed="false">♡ <span class="n">162</span></button>
+              <button class="act save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="act author" type="button" data-author="吴桥｜字摹导演" data-note="负责《长夜钢笔》手写素材采集与笔锋保留方案。">制作人</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty" id="emptyTip">没有找到匹配的案例，换个关键词试试，例如“抒情”“国风”或“钢笔”。</p>
+
+      <div class="author-panel" id="authorPanel" role="region" aria-live="polite">
+        <h4 id="authorName">制作人信息</h4>
+        <p id="authorNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process" aria-labelledby="processTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">制作流程</span>
+        <h2 id="processTitle">四步完成一支可发布的中文字摹mv <small>每一步都有明确交付物，减少沟通来回</small></h2>
+        <p class="lead">我们把中文歌词MV制作拆成可验收的节点：先确定字幕策略，再做字摹动效，最后完成整片调色与多比例适配。这样即使你只提供干声与照片，也能顺利推进到成片。</p>
+      </div>
+      <div class="process">
+        <article class="step">
+          <h3>歌词分析与断句</h3>
+          <p>逐句朗读并标注气口、拖音与情绪高点，确定哪些句子需要停留、哪些需要快速掠过，形成一份可执行的阅读节奏表。</p>
+        </article>
+        <article class="step">
+          <h3>字摹风格定调</h3>
+          <p>根据曲风选定字形、字重与入场方式，输出三帧静态风格图确认方向，避免全片推翻重来。</p>
+        </article>
+        <article class="step">
+          <h3>动效制作与对轨</h3>
+          <p>按时间轴生成歌词动画，处理重音词放大、叠词连锁与句间转场，确保中文字幕MV设计与画面节奏统一。</p>
+        </article>
+        <article class="step">
+          <h3>调色、适配与交付</h3>
+          <p>统一整体色调，导出横竖方多比例版本与封面帧，附字幕安全区说明，方便直接上线各平台。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="craft" aria-labelledby="craftTitle">
+    <div class="wrap">
+      <h2 id="craftTitle" style="margin-bottom:1.6rem">中文字摹mv的工艺细节 <small style="font-size:.6em;color:var(--ink-3);font-weight:600">字重、留白与阅读速度的平衡</small></h2>
+      <div class="split">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=70" alt="中文字幕MV设计工作台，屏幕上排列歌词字摹与时间轴" loading="lazy" width="900" height="675">
+        </figure>
+        <div>
+          <p>中文字摹mv不只是“把歌词放上去”。汉字在屏幕上的可读性取决于字号、行距、描边与背景对比，而过长的句子会强迫观众提前预读，破坏歌曲的悬念。我们在前期就控制每屏字数，让关键句拥有独立的一屏，让叙述句保持稳定的阅读速度。</p>
+          <ul>
+            <li>每屏主歌词控制在合理字数内，长句拆分时保留语义完整，不在词组中间断行。</li>
+            <li>重音词采用字重与缩放差异，避免整屏加粗造成视觉疲劳。</li>
+            <li>快歌用逐字入场与整句停留交替，慢歌用书写、溶解与位移制造停顿。</li>
+            <li>字幕安全区同时兼顾竖屏与横屏，重要文字不贴近边缘，防止裁切。</li>
+          </ul>
+          <div class="kv">
+            <b>字形定调</b><b>断句节奏</b><b>动效曲线</b><b>安全区规范</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="bandTitle">
+    <div class="wrap">
+      <h2 id="bandTitle">为什么选择专业团队来做中文字幕MV设计</h2>
+      <p>把字幕交给通稿式模板，画面会重复、节奏会拖沓。我们以歌词为第一主角，先解决“能不能读清”，再解决“好不好看”，让每一支中文字摹mv在手机小屏上依然具备干净的文字结构。</p>
+      <div class="band-grid">
+        <div><b>1天</b><span>风格图确认周期</span></div>
+        <div><b>3轮</b><span>常规修改次数</span></div>
+        <div><b>6种</b><span>常用字摹入场方式</span></div>
+        <div><b>100%</b><span>音频逐句对轨</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于中文字摹mv常见疑问 <small>点击问题展开说明</small></h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>只提供歌曲音频，能做中文字摹mv吗？</summary>
+          <p>可以。提供干声或成品音频与歌词文本即可启动；若暂时没有画面素材，我们可用素材库影像或纯动态图形承载歌词，同样能完成中文歌词MV制作。</p>
+        </details>
+        <details>
+          <summary>有没有现成的字摹模板可以直接套用？</summary>
+          <p>我们提供六种入场方式的字摹模板库，但会按歌曲节奏重新调节速度与停留时长。模板只解决制作效率，断句与字重仍会根据具体歌词逐句调整。</p>
+        </details>
+        <details>
+          <summary>快节奏说唱歌词会不会看不清？</summary>
+          <p>不会。高速段落会改为短字数高对比排版，重音词单独放大，必要时让整句在画面中停留到下一小节，确保中文字幕MV设计在快嘴段落仍然可读。</p>
+        </details>
+        <details>
+          <summary>能否同时交付竖屏和横屏版本？</summary>
+          <p>可以。我们按平台分别建立安全区与字号基准，竖屏、横屏、方形三种比例各出一版，并附封面帧，方便直接上传短视频平台或官网。</p>
+        </details>
+        <details>
+          <summary>修改次数如何计算？</summary>
+          <p>常规项目含三轮修改，覆盖字幕内容、动效节奏与调色方向。风格图确认前的调整不计入修改次数，便于尽早把方向固定下来。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap cta-box">
+      <span class="eyebrow">合作咨询</span>
+      <h2 id="contactTitle">把歌词交给会写字摹的人</h2>
+      <p>告诉我们歌曲的曲风、时长与期望上线时间，我们会在一个工作日内给出中文字摹mv的执行方案与报价区间。个人歌手、独立厂牌与品牌方均可发起合作。</p>
+      <div class="hero-actions" style="justify-content:center">
+        <button class="btn btn-primary" id="sendInquiry" type="button">提交合作意向</button>
+        <button class="btn" style="background:var(--brand-soft);color:var(--brand-deep);border-color:var(--line)" id="shareBtn" type="button">分享本页</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h3>中文字摹mv</h3>
+        <p>专注中文歌词视觉化的制作团队，提供中文字幕MV设计、歌词动画与动态字摹设计服务，让歌词在旋律里被读完。</p>
+      </div>
+      <div>
+        <h3>服务</h3>
+        <ul>
+          <li><a href="#features">中文字摹mv制作</a></li>
+          <li><a href="#craft">中文歌词MV制作</a></li>
+          <li><a href="#works">中文字幕MV设计</a></li>
+          <li><a href="#process">歌词动画与对轨</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>案例</h3>
+        <ul>
+          <li><a href="#works">抒情类歌词MV</a></li>
+          <li><a href="#works">国风字摹作品</a></li>
+          <li><a href="#works">说唱字幕方案</a></li>
+          <li><a href="#works">品牌主题曲短片</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li><a href="#contact">合作咨询</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li>工作时间：周一至周六 10:00–19:00</li>
+          <li>邮箱：hello@zimushen-mv.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 中文字摹mv · 中文歌词MV制作与动态字摹设计</span>
+      <span>本站内容用于中文字摹mv服务说明与案例展示</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && mainNav.classList.contains('open')){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可粘贴分享');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('请手动复制地址栏链接进行分享');
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var data = {
+      title: document.title,
+      text: '中文字摹mv：中文歌词MV制作与动态字摹设计',
+      url: location.href
+    };
+    if(navigator.share){
+      navigator.share(data).catch(function(){});
+    } else {
+      showToast('已生成分享文案，可复制链接发送给伙伴');
+    }
+  });
+
+  /* 投稿 / 合作入口弹窗式反馈 */
+  document.getElementById('sendInquiry').addEventListener('click', function(){
+    showToast('合作意向已登记，我们会尽快与你联系');
+  });
+
+  /* 点赞 / 收藏 状态切换 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = btn.querySelector('.n');
+      var liked = btn.classList.toggle('liked');
+      var cur = parseInt(n.textContent, 10) || 0;
+      n.textContent = liked ? cur + 1 : Math.max(0, cur - 1);
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.firstChild.textContent = liked ? '♥ ' : '♡ ';
+      showToast(liked ? '已点赞这支中文字摹mv' : '已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已收藏该案例，方便稍后回看' : '已取消收藏');
+    });
+  });
+
+  /* 作者信息弹窗 */
+  var panel = document.getElementById('authorPanel');
+  var authorName = document.getElementById('authorName');
+  var authorNote = document.getElementById('authorNote');
+  document.querySelectorAll('.act.author').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      authorName.textContent = btn.dataset.author || '制作人';
+      authorNote.textContent = btn.dataset.note || '';
+      panel.classList.add('show');
+      panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+    });
+  });
+
+  /* 筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#workGrid .work'));
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('workSearch');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+      var text = (card.dataset.key + ' ' + card.textContent).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var ok = catOk && kwOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    emptyTip.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('on'); });
+      chip.classList.add('on');
+      activeCat = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  var debounce = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(debounce);
+    debounce = setTimeout(applyFilter, 180);
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 当前导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "中文字摹mv",
+  "url": "https://www.zimushen-mv.example/",
+  "description": "专注中文歌词MV制作与中文字幕MV设计，提供歌词动画、动态字摹设计与多平台成片交付服务。",
+  "foundingDate": "2019",
+  "areaServed": "CN",
+  "knowsAbout": ["中文字摹mv", "中文歌词MV制作", "中文字幕MV设计", "歌词动画", "动态字摹设计"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "business",
+    "email": "hello@zimushen-mv.example",
+    "availableLanguage": "zh-CN"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "中文字摹mv",
+  "url": "https://www.zimushen-mv.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.zimushen-mv.example/#works?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
